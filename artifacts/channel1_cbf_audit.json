@@ -1,0 +1,136 @@
+{
+  "schema_version": "cbffiltercert.channel1_cbf_audit.v1",
+  "ok": true,
+  "read_only_enforced": true,
+  "external_writes": 0,
+  "gpu_vram_mib": 0,
+  "source_mode": "live_read_only",
+  "evergreen_telemetry": {
+    "ledger_sha256": "2410c3f67cbe76905b59fb6edf3908e2f3d943dcde90c884ab11877da81172b1",
+    "surface_cap_S_star": [
+      200,
+      3
+    ],
+    "active_surface_S_eff": 35,
+    "total_specs": 243,
+    "alerts_count": 0,
+    "dag_acyclic": true,
+    "by_state": {
+      "ACTIVE_IN_FLIGHT": 24,
+      "EVERGREEN_CANON": 3,
+      "FROZEN_BLUEPRINT": 70,
+      "HISTORICAL_IMPLEMENTED": 106,
+      "LOCKED_QUEUED": 8,
+      "SUPERSEDED_RETIRED": 32
+    },
+    "h_now": [
+      95,
+      3
+    ],
+    "alpha_decay": [
+      1,
+      5
+    ],
+    "target_h_next_min": [
+      76,
+      3
+    ]
+  },
+  "connectome_sqlite_ro": {
+    "available": true,
+    "uri_mode": "ro",
+    "runs_count": 102,
+    "events_count": 119
+  },
+  "scalar_1d_cbf": {
+    "b_cbf": [
+      11,
+      3
+    ],
+    "u_closed_form": [
+      11,
+      3
+    ],
+    "algo1_u": [
+      11,
+      3
+    ],
+    "exact_equivalence": true,
+    "h_next_after_filter": [
+      76,
+      3
+    ],
+    "barrier_preserved": true
+  },
+  "multiknob_4d_cbf": {
+    "knobs": [
+      "retire_superseded",
+      "consolidate_in_flight",
+      "demote_stale_current",
+      "defer_locked_queue"
+    ],
+    "b_cbf": [
+      17,
+      3
+    ],
+    "max_authority_M": [
+      12,
+      1
+    ],
+    "algo1_feasible": true,
+    "algo1_u": [
+      [
+        17,
+        7
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        17,
+        21
+      ]
+    ],
+    "algo1_lam": [
+      17,
+      7
+    ],
+    "algo1_events": 4,
+    "algo2_feasible": true,
+    "algo2_u": [
+      [
+        17,
+        7
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        17,
+        21
+      ]
+    ],
+    "algo2_passes": 1,
+    "algo1_algo2_exact_match": true,
+    "h_next_after_filter": [
+      76,
+      3
+    ],
+    "barrier_preserved": true,
+    "prop3_exact_rational_verdict": "CERTIFIED_FEASIBLE",
+    "prop3_float64_active_verdict": "UNRESOLVED_NUMERICAL",
+    "prop3_float64_active_r_lo": -3.552713678800502e-15,
+    "prop3_float64_fallback_verdict": "CERTIFIED_FEASIBLE",
+    "prop3_float64_fallback_r_lo": 6.333333333333327
+  }
+}

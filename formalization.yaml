@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "CbfFilterCert: Pure-Init Lean 4.37.0 Verification of Finite-Step Input-Constrained CBF Safety Filters (arXiv:2611.21075v1)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification
+    and zero-dependency Python exact-rational / outward-interval reference engine for Johannes
+    Autenrieb, Mark Spiller, and Mayank S. Jha (arXiv:2611.21075v1), "Finite-Step Algorithms
+    for Input-Constrained Control Barrier Function-Based Safety Filters" (2026-11-16). Consumes
+    verbatim vendored `ConstellationCore v1.5.0` (`RatQ`, `LinAlg`, `WireJson`; 29 canon
+    references, 0 duplicate candidates, `PIN_VERIFIED`) to formalize all five pillars: P1
+    Proposition 1 pointwise feasibility iff (Eq. 6), position+rate increment box reduction
+    (Eqs. 7-9), degenerate zero-gradient handling, and Remark 1 pre-clipping suboptimality
+    witness (W1: 101/2 < 221/4); P2 Eq. 12 breakpoint ordering and admissible signs, Lemma 1
+    piecewise-affine monotone scalar dual path `phi(lambda)`, and Lemma 2 positive event bounds
+    (`<= 2n` general, `<= n` admissible); P3 Theorem 1 Algorithm 1 exact breakpoint sweep, KKT
+    global optimality and strict uniqueness, and exact terminal boundary `b = M => u* = u_bar`;
+    P4 Proposition 2 Algorithm 2 Eq. 17 arbitrary-n monotone multiplier redistribution, zero
+    actuator release, and `<= n` pass termination; and P5 Proposition 3 & Eq. 21 3-way verified
+    outward-interval gate soundness and mutual exclusivity, Section V mirage witnesses (W2
+    float64 sign-flip mirage, W3 exact terminal boundary honest `UNRESOLVED_NUMERICAL`), and
+    Channel-1 Connectome Evergreen CBF safety and 1D QP equivalence. Across 17 positive
+    Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 16 project-owned + 1 verbatim
+    vendored `ConstellationCoreSingle.lean`, 59/59 Lake jobs), proves 166 audited project-owned
+    public theorems (10 zero-axiom `[]`, 156 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`)
+    plus 254 vendored canon theorems (420 public theorems total), restates 33 anonymous headline
+    examples with 36 `#guard_msgs` axiom pins (`5 []`, `31 [propext]`) in `lean/Challenge.lean`,
+    refutes 8/8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`), verifies
+    128/128 Lean-emitted balanced golden vectors bit-for-bit against `python/cbf_filter.py`
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`, 55 Algorithm 2
+    cross-checked), passes 4/4 adversarial red-team classes (`RT1-RT4`), replays Section VII-B
+    2,200-step AoA flight-envelope protection, runs strictly read-only Channel-1 Connectome
+    Evergreen CBF audits (`?mode=ro`, 0 external writes, 0 B GPU), and enforces an
+    Anti-Goodhart Dual-TCB Tier-1 boundary of 0.4781% (38 / 7,948 project-owned LOC excluding
+    4,109 LOC vendored canon; 12,057 full-repo LOC, full-repo ratio 0.3152%, 0-LOC delta vs.
+    `rc trust-audit boundary`). Independently replayed across 5/5 Lean 4 kernels (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "eess.SY"
+    - "math.OC"
+    - "cs.SY"
+    - "cs.LO"
+  msc2020:
+    - "93D05"
+    - "90C20"
+    - "65G20"
+    - "68V15"
+
+sources:
+  - title: "Finite-Step Algorithms for Input-Constrained Control Barrier Function-Based Safety Filters"
+    authors:
+      - "Johannes Autenrieb"
+      - "Mark Spiller"
+      - "Mayank S. Jha"
+    id: "https://arxiv.org/abs/2611.21075v1"
+    type: "preprint"
+    location: "Propositions 1-3, Lemmas 1-2, Theorem 1, Remark 1, Algorithms 1-2, Equations 1-21, and Section VII-B AoA flight-envelope protection"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (166 audited project-owned public theorems across P1-P5, sharpness witnesses W1-W3, and Channel-1 Connectome CBF equivalence) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v1.5.0: Shared Pure-Init Lean 4 Verification Canon (RatQ, LinAlg, WireJson)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (225,993 B, 4,109 stripped code LOC, 254 public canon theorems, commit a48bb7a7f45f06b4008528ef8910ff870c16e7d2, SHA-256 81612c0a66d0f6a78d5bf24e82d7f6deb6fae7819a8c57b4f40f1d01357256fc), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.5.0 across RatQ, LinAlg, and WireJson (29 canon references,
+      0 duplicate candidates) for exact rational arithmetic, finite linear algebra sums, and
+      LF-safe golden-vector JSON serialization.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`), Lean-to-Python
+        exact golden-vector parity (128 balanced vectors across 8 families), zero-dep Python
+        exact rational + outward IEEE-754 interval solver (`python/cbf_filter.py`), 4-class
+        red-team suite (`RT1-RT4`), read-only Channel-1 Connectome Evergreen CBF audit, 8/8
+        Anti-Goodhart Dual-TCB self-tests, and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, golden-vector parity checks, and 5-kernel
+    replays (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`)
+    were independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the authors of arXiv:2611.21075v1, DLR,
+    Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 17 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 16
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 59/59 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`),
+    128 Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`, 55 Algorithm 2 cross-checked), zero-dep Python
+    `python/{cbf_filter,verify_parity}.py`, read-only `scripts/channel1_connectome_cbf_audit.py`,
+    and 15 pytest red-team, simulation, parity & governance tests. `lean/VerifyAxioms.lean`
+    audits all 166 project-owned public theorems (10 `[]`, 156 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`; plus 254 vendored canon = 420 public theorems total). `lean/Challenge.lean`
+    restates 33 anonymous headline examples and axiom-pins 36 headline theorems (5 `[]`, 31
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "CbfFilterCert.Proofs.prop1_pointwise_feasibility_iff"
+      file: "lean/CbfFilterCert/Proofs/PointwiseFeasibility.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop1_zero_a_feasibility_iff"
+      file: "lean/CbfFilterCert/Proofs/PointwiseFeasibility.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.eq7_9_position_rate_increment_reduction"
+      file: "lean/CbfFilterCert/Proofs/PointwiseFeasibility.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.remark1_preclipping_strictly_suboptimal"
+      file: "lean/CbfFilterCert/Proofs/PointwiseFeasibility.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.eq12_lamRel_lt_lamSat"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.eq12_admissible_breakpoint_signs"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma1_phi_affine_on_breakpoint_free_interval"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma1_dual_lagrangian_excess"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma1_phi_nondecreasing"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma2_positive_events_le_2n"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma2_admissible_events_le_n"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.lemma2_finite_events_cap_spec"
+      file: "lean/CbfFilterCert/Proofs/ScalarDualPath.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.thm1_kkt_global_optimality_and_uniqueness"
+      file: "lean/CbfFilterCert/Proofs/BreakpointSweep.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.thm1_unconstrained_clip_optimal"
+      file: "lean/CbfFilterCert/Proofs/BreakpointSweep.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.thm1_terminal_boundary_b_eq_M_unique"
+      file: "lean/CbfFilterCert/Proofs/BreakpointSweep.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.thm1_algo1_soundness_and_uniqueness"
+      file: "lean/CbfFilterCert/Proofs/BreakpointSweep.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop2_eq17_redistribution_lambda_identity"
+      file: "lean/CbfFilterCert/Proofs/SaturationRedistribution.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop2_eq17_strict_lambda_increase"
+      file: "lean/CbfFilterCert/Proofs/SaturationRedistribution.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop2_zero_actuator_release"
+      file: "lean/CbfFilterCert/Proofs/SaturationRedistribution.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop2_algo2_soundness_optimality_and_pass_bound"
+      file: "lean/CbfFilterCert/Proofs/SaturationRedistribution.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop2_monotone_redistribution_spec"
+      file: "lean/CbfFilterCert/Proofs/SaturationRedistribution.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.ivDot_contains"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop3_eq21_verified_interval_gate_sound"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.prop3_certified_feasible_implies_exact_cbf"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.eq21_certified_infeasible_implies_no_feasible_u"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.sec5_w2_float64_sign_flip_mirage_caught"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.sec5_w3_terminal_boundary_honest_unresolved"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.channel1_connectome_cbf_safety"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.Proofs.channel1_connectome_cbf_qp_equivalence"
+      file: "lean/CbfFilterCert/Proofs/VerifiedIntervalGate.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.cbffiltercert_wire_json_lf_hygiene"
+      file: "lean/CbfFilterCert.lean"
+      sorry_count: 0
+    - declaration: "CbfFilterCert.cbffiltercert_frontier_complete_pack"
+      file: "lean/CbfFilterCert.lean"
+      sorry_count: 0

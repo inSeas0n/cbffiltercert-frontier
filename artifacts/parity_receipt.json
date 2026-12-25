@@ -1,0 +1,22 @@
+{
+  "schema_version": "cbffiltercert.parity_receipt.v1",
+  "ok": true,
+  "pass": true,
+  "total_vectors": 128,
+  "exact_matches": 128,
+  "algo2_checked_vectors": 55,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "families": {
+    "aoa_flight_envelope_sec7b": 16,
+    "away_from_boundary_admissible": 16,
+    "exact_terminal_b_eq_M": 16,
+    "inadmissible_unom_remark1": 16,
+    "infeasible_b_gt_M": 16,
+    "near_terminal_1e10": 16,
+    "tie_storm_and_degenerate": 16,
+    "verified_gate_and_channel1": 16
+  },
+  "mismatches": []
+}

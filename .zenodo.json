@@ -1,0 +1,43 @@
+{
+  "title": "CbfFilterCert: Pure-Init Lean 4.37.0 Verification of Finite-Step Input-Constrained CBF Safety Filters (arXiv:2611.21075v1)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification and zero-dependency Python exact-rational / outward-interval reference engine grounded in Johannes Autenrieb, Mark Spiller, and Mayank S. Jha (<code>arXiv:2611.21075v1</code>), <em>Finite-Step Algorithms for Input-Constrained Control Barrier Function-Based Safety Filters</em>. Consuming verbatim vendored <code>ConstellationCore v1.5.0</code> (<code>RatQ</code>, <code>LinAlg</code>, <code>WireJson</code>; 29 canon refs, 0 duplicates), <code>CbfFilterCert</code> certifies all five pillars (<code>P1</code>–<code>P5</code>): Proposition 1 feasibility iff and Eqs. 7–9 position+rate reduction, Lemmas 1–2 scalar dual path and event caps, Theorem 1 Algorithm 1 KKT optimality and exact terminal boundary, Proposition 2 Algorithm 2 Eq. 17 monotone redistribution, and Proposition 3 / Eq. 21 outward-interval 3-way verification plus Channel-1 Connectome Evergreen CBF equivalence.</p><p>Across 17 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (16 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 59/59 Lake jobs), the campaign establishes <strong>166</strong> audited project-owned public theorems (<strong>10</strong> zero-axiom <code>[]</code>, <strong>156</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>254</strong> vendored canon theorems (<strong>420</strong> public theorems total), <strong>33</strong> anonymous headline restatements with <strong>36</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, and <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/cbf_filter.py</code> (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, 55 Algorithm 2 cross-checked), alongside <strong>4/4</strong> adversarial red-team classes (<code>RT1</code>–<code>RT4</code>), Section VII-B AoA flight-envelope protection, and a strictly read-only Channel-1 Connectome Evergreen CBF audit. Anti-Goodhart Dual-TCB accounting places Tier-1 specifications at <strong>0.4781%</strong> (38 / 7,948 project-owned code LOC; 4-strata disjoint sum 38 + 1,325 + 4,291 + 2,294 = 7,948 LOC, excluding 4,109 LOC vendored canon; 5-strata repo total 12,057 LOC, full-repo ratio 0.3152%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, golden-vector parity checks, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the authors of <code>arXiv:2611.21075v1</code>, DLR, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "control barrier functions",
+    "safety filters",
+    "quadratic programming",
+    "breakpoint search",
+    "verified interval arithmetic",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.21075v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
