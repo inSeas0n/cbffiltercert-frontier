@@ -12,7 +12,7 @@
 
 # CbfFilterCert: Pure-`Init` Lean `4.37.0` Verification of Finite-Step Input-Constrained CBF Safety Filters (`arXiv:2611.21075v1`)
 
-[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8)](lean/lean-toolchain)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638119.svg)](https://doi.org/10.5281/zenodo.25638119) [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8)](lean/lean-toolchain)
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-0D7A44)](comparator.json)
 [![Golden Parity](https://img.shields.io/badge/Golden%20Vectors-128%2F128%20(r%3D1.0)-7C3AED)](artifacts/parity_receipt.json)
 [![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-0.4781%25-C5221F)](docs/TRUSTED_BASE.md)

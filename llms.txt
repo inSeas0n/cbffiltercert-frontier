@@ -1,7 +1,7 @@
 # CbfFilterCert — Pure-Init Lean 4.37.0 Verification of Input-Constrained CBF Safety Filters (`arXiv:2611.21075v1`)
 > Formal 5-pillar proofs (P1-P5), mirage witnesses (W1-W3), zero-dep Python exact-rational/outward-interval engine, red-team suite (RT1-RT4), Sec. VII-B AoA replay, and read-only Channel-1 Connectome CBF audit for Autenrieb, Spiller & Jha (arXiv:2611.21075v1), consuming verbatim ConstellationCore v1.5.0 (RatQ, LinAlg, WireJson; 29 refs, 0 duplicates).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with the authors of arXiv:2611.21075v1, DLR, Google/DeepMind/Alphabet, or Springer Nature.
-> Version: `v1.0.0` (local-only pre-mint, 0 remotes) | Canon: ConstellationCore v1.5.0 (https://doi.org/10.5281/zenodo.25448872)
+> Version: `v1.0.0` (DOI https://doi.org/10.5281/zenodo.25638119 | Concept https://doi.org/10.5281/zenodo.25638118) | Canon: ConstellationCore v1.5.0 (https://doi.org/10.5281/zenodo.25448872)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 17 positive modules (16 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 59/59 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
